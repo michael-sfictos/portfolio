@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/webclip.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/project.css">
+</helmet>
+
+<div class="site-shell">
+<div class="site-frame">
+<div class="site-frame__corner site-frame__corner--tl"></div>
+<div class="site-frame__corner site-frame__corner--tr"></div>
+<div class="site-frame__corner site-frame__corner--bl"></div>
+<div class="site-frame__corner site-frame__corner--br"></div>
+<div class="site-frame__surface">
+<div class="site-page site-page--project">
+
+  <nav class="site-nav">
+    <div class="site-nav__identity">
+      <div>
+        <a href="index.html" class="site-nav__logo"><span class="site-nav__logo-text">Michael Sfictos</span></a>
+        <div class="site-nav__subtitle">Product &middot; Design &middot; Architecture</div>
+      </div>
+    </div>
+    <div class="site-nav__links">
+      <a href="index.html" class="navlink navlink--active">Work</a>
+      <a href="About.dc.html" class="navlink">About Me</a>
+    </div>
+  </nav>
+
+  <div class="project-wrap">
+    <a href="index.html" class="project-back navlink">&#8592;&nbsp; Back to work</a>
+
+    <header class="project-hero">
+      <div class="project-hero__meta">
+        <span class="project-hero__num">{{ p.num }}</span>
+        <span class="project-hero__tag">{{ p.tag }}</span>
+        <span class="project-hero__period">{{ p.period }}</span>
+      </div>
+      <div class="project-hero__grid">
+        <div>
+          <h1 class="project-hero__title">{{ p.name }}</h1>
+          <div class="project-hero__role">{{ p.role }}</div>
+          <p class="project-hero__tagline">{{ p.tagline }}</p>
+        </div>
+        <div class="project-hero__logo">
+          <div class="project-hero__logo-inner">{{ p.logoBig }}</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-section">
+      <div class="project-columns">
+        <div>
+          <div class="project-label">Overview</div>
+          <sc-for list="{{ p.overview }}" as="para" hint-placeholder-count="2">
+            <p class="project-copy">{{ para }}</p>
+          </sc-for>
+        </div>
+        <div>
+          <div class="project-label">Highlights</div>
+          <sc-for list="{{ p.highlights }}" as="h" hint-placeholder-count="3">
+            <div class="project-highlight">
+              <span class="project-highlight__dot"></span>
+              <span class="project-highlight__text">{{ h }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-facts">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
+        <div class="project-fact">
+          <div class="project-fact__inner">
+            <div class="project-fact__k">{{ f.k }}</div>
+            <div class="project-fact__v">{{ f.v }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section class="project-panel">
+      <div class="project-panel__inner">
+        <div class="project-label project-label--flush">My Contributions</div>
+        <sc-for list="{{ p.contributions }}" as="para" hint-placeholder-count="2">
+          <p class="project-copy">{{ para }}</p>
+        </sc-for>
+      </div>
+      </section>
+    </div>
+
+    <div class="project-banner-full {{ bannerClass }}">{{ p.bannerEl }}</div>
+
+  <div class="project-wrap">
+    <div class="project-showcase-header">
+      <div class="project-label project-label--flush">Project Showcase</div>
+    </div>
+
+    <div class="project-gallery">{{ p.galleryEl }}</div>
+
+    <section class="project-nav-cards">
+      <a href="{{ prev.url }}" class="project-nav-card project-nav-card--prev" style-hover="border-color:var(--project-border-strong)">
+        <div class="project-nav-card__inner">
+          <span class="project-nav-card__label">&#8592; Prev</span>
+          <div class="project-nav-card__body">
+            <div class="project-nav-card__title">{{ prev.name }}</div>
+            <div class="project-nav-card__outcome">{{ prev.outcome }}</div>
+            <div class="project-nav-card__tag">{{ prev.tag }}</div>
+          </div>
+        </div>
+      </a>
+      <a href="{{ next.url }}" class="project-nav-card project-nav-card--next" style-hover="border-color:var(--project-border-strong)">
+        <div class="project-nav-card__inner">
+          <div class="project-nav-card__body">
+            <div class="project-nav-card__title">{{ next.name }}</div>
+            <div class="project-nav-card__outcome">{{ next.outcome }}</div>
+            <div class="project-nav-card__tag">{{ next.tag }}</div>
+          </div>
+          <span class="project-nav-card__label">Next &#8594;</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="eyebrow" style="margin-bottom:20px;"><span class="eyebrow__dot"></span>Contact</div>
+      <h2 class="contact-section__title">Want to get in touch?</h2>
+      <div class="contact-section__actions">
+        <a href="https://www.linkedin.com/in/michaelsfictos/" target="_blank" rel="noopener" class="btn-primary">Connect on LinkedIn &#8599;</a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <span><span style="display:inline-block;width:6px;height:6px;border-radius:9999px;background:#D4D4D4;margin-right:6px;vertical-align:middle;"></span> Athens, Greece</span>
+    <span>&copy; 2026 Michael Sfictos</span>
+  </footer>
+
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    const R = React.createElement;
+    const fullWidthImg = (src, alt, key) => R('img', {
+      key,
+      src,
+      alt,
+      loading: key === 'banner' ? 'eager' : 'lazy',
+      style: { width: '100%', display: 'block' }
+    });
+    const bannerEl = (src, name) => fullWidthImg(src, name, 'banner');
+    const galleryEl = (imgs, name) => imgs.map((src, i) => fullWidthImg(src, name + ' ' + (i + 1), 'g' + i));
+
+    const data = {
+      beat: {
+        num: '01', name: 'BEAT', role: 'Co-founder & CPO', tag: 'Ride-hailing', period: '2011\u20132018', logo: 'assets/Beat.svg', slug: 'beat',
+        tagline: 'The ride-hailing app that moved millions across Europe and Latin America.',
+        banner: 'assets/projects/beat-1.svg',
+        gallery: ['assets/projects/beat-2.jpg', 'assets/projects/beat-3.jpg', 'assets/projects/beat-4.jpg', 'assets/projects/beat-5.jpg'],
+        facts: [ {k:'Role',v:'Co-founder & CPO'}, {k:'Sector',v:'Mobility'}, {k:'Period',v:'2011\u201318'}, {k:'Outcome',v:'Acquired 2017'} ],
+        overview: [
+          'BEAT, formerly Taxibeat, was a leading technology company in the ride-hailing industry, providing innovative, efficient transportation to millions of users across Europe and Latin America.',
+          'Founded in 2011, BEAT transformed the way people commute, connecting riders with safe, reliable rides while giving drivers flexible income. Taxibeat raised under $7M from Hummingbird Ventures and Openfund, and was acquired by MyTaxi, a subsidiary of Daimler AG, in February 2017, then renamed Beat.'
+        ],
+        highlights: [ 'Millions of riders across Europe and Latin America', 'Backed by Hummingbird Ventures and Openfund', 'Acquired by MyTaxi (Daimler AG), February 2017' ],
+        contributions: [
+          'As co-founder and design and product lead, I played a crucial role in BEAT\u2019s growth, driving strategic initiatives and shaping the company\u2019s overall vision.',
+          'I led initiatives to enhance the platform: introducing new features and optimizing the interface to streamline the ride-hailing process. A close read of customer needs and market trends helped BEAT hold its competitive edge.'
+        ]
+      },
+      blueground: {
+        num: '02', name: 'Blueground', role: 'Head of Mobile Product', tag: 'Proptech', period: '2018\u20132020', logo: 'assets/Blueground.svg', slug: 'blueground',
+        tagline: 'Reinventing the way people live, one turnkey home at a time.',
+        banner: 'assets/projects/blueground-1.jpg',
+        gallery: ['assets/projects/blueground-5.jpg', 'assets/projects/blueground-3.jpg', 'assets/projects/blueground-4.jpg', 'assets/projects/blueground-5.jpg'],
+        facts: [ {k:'Role',v:'Head of Mobile Product'}, {k:'Sector',v:'Proptech'}, {k:'Period',v:'2018\u201320'}, {k:'Outcome',v:'Series D · Active'} ],
+        overview: [
+          'Blueground is a global proptech company reinventing the way people live, with a curated network of thousands of quality, turnkey homes in sought-after neighborhoods worldwide, accessible for stays of a month or longer.',
+          'The platform offers a fully digitized experience with around-the-clock support and access to daily necessities like cleanings, grocery delivery, and wellness offerings. Headquartered in New York, its portfolio spans 31 cities, from Los Angeles and Paris to Dubai, Singapore, and Athens.'
+        ],
+        highlights: [ 'Thousands of turnkey homes across 31 cities', 'Fully digitized booking and stay experience', '24/7 support and in-app daily services' ],
+        contributions: [
+          'I joined Blueground to lead the mobile software product and the product design team.',
+          'We launched a completely new app, with many integrations and new functionality, that streamlined operations and improved every KPI. In parallel, my team redesigned the web product, lifting user flows and conversion rates.'
+        ]
+      },
+      fractual: {
+        num: '03', name: 'Fractual', role: 'Co-founder \u00b7 Product & Design', tag: 'Fintech', period: '2024\u20132025', logo: 'assets/Fractual.svg', slug: 'fractual',
+        tagline: 'The private investors\u2019 club for fractional vacation rental investing.',
+        banner: 'assets/projects/fractual-1.jpg',
+        gallery: ['assets/projects/fractual-2.jpg', 'assets/projects/fractual-3.jpg', 'assets/projects/fractual-4.jpg'],
+        facts: [ {k:'Role',v:'Co-founder \u00b7 Product & Design'}, {k:'Sector',v:'Fintech'}, {k:'Period',v:'2024\u201325'}, {k:'Outcome',v:'About to launch'} ],
+        overview: [
+          'Fractual is a private investors\u2019 club that combines traditional real estate investment with modern technology, giving members access to fractional ownership in vacation rental properties from as little as \u20ac10,000.',
+          'The platform lets investors browse curated property offerings, track funding progress, and model returns through an integrated investment calculator — without agents, banks, or the friction of conventional property investing.'
+        ],
+        highlights: [ 'Fractional vacation rental investing from \u20ac10,000', 'Curated offerings with live funding progress and yield projections', 'Built-in investment calculator for rental income and appreciation' ],
+        contributions: [
+          'I lead design and development on the Fractual product, owning the brand, investor experience, and platform from first concept through to launch-ready software.',
+          'That spans the marketing site, property listings, onboarding flows, and the investment calculator, working with the team to turn a complex financial product into something clear, credible, and ready to ship.'
+        ]
+      },
+      investimate: {
+        num: '04', name: 'Investimate', role: 'Co-founder \u00b7 Product & Design', tag: 'PropTech', period: '2024\u20132025', logo: 'assets/Investimate.svg', slug: 'investimate',
+        tagline: 'An AI-based map tool that tells you where to buy, what to build, and how to price it.',
+        banner: 'assets/projects/investimate-1.jpg',
+        gallery: ['assets/projects/investimate-2.jpg', 'assets/projects/investimate-3.jpg', 'assets/projects/investimate-4.jpg'],
+        facts: [ {k:'Role',v:'Co-founder \u00b7 Product & Design'}, {k:'Sector',v:'PropTech'}, {k:'Period',v:'2024\u201325'}, {k:'Outcome',v:'About to launch'} ],
+        overview: [
+          'Investimate is a business intelligence platform for real estate investors, built around an AI-powered map that surfaces where to buy, what to build, and how to price it using current market trends and historical data.',
+          'Investors can explore short-term rental markets sector by sector, compare occupancy, ADR, RevPar, and market scores on interactive heatmaps, and drill into individual properties without leaving the platform.'
+        ],
+        highlights: [ 'AI-powered map intelligence for real estate investment', 'Market scoring with occupancy, ADR, and RevPar analytics', 'Sector-level heatmaps and property-level insights in one view' ],
+        contributions: [
+          'I lead design and development on the Investimate product, owning the brand, investor experience, and platform from first concept through to launch-ready software.',
+          'That spans the marketing site, market explorer, map layers, and analytics dashboards, working with the team to turn complex market data into something clear, credible, and ready to ship.'
+        ]
+      },
+      villable: {
+        num: '05', name: 'Villable', role: 'Co-founder \u00b7 Product & Design', tag: 'Marketplace', period: '2022\u20132023', logo: 'assets/Villable.svg', slug: 'villable',
+        tagline: 'Connecting travel professionals with luxury villa managers.',
+        banner: 'assets/projects/villable-1.jpg',
+        gallery: ['assets/projects/villable-2.jpg', 'assets/projects/villable-3.jpg', 'assets/projects/villable-4.jpg', 'assets/projects/villable-5.jpg'],
+        facts: [ {k:'Role',v:'Co-founder'}, {k:'Sector',v:'Marketplace'}, {k:'Period',v:'2022\u201323'}, {k:'Outcome',v:'Concluded 2023'} ],
+        overview: [
+          'Villable connects travel professionals with luxury property managers. The luxury rental market is fragmented: travel pros struggle to reach managers and book the right homes for their clients.',
+          'Through Villable they build proposals instantly with live pricing and availability, message managers directly, and book for HNW and UHNW clients. It launched its first season from Mykonos with 300 luxury villas, with plans to reach 10+ premium destinations.'
+        ],
+        highlights: [ 'Launched in Mykonos with 300 luxury villas', 'Live pricing, availability, and direct booking', 'Built for HNW and UHNW clientele' ],
+        contributions: [
+          'I designed and defined the brand and the product while managing the engineering team.',
+          'I also built the marketing infrastructure and ran the first campaigns, taking Villable from idea to live marketplace.'
+        ]
+      },
+      ferto: {
+        num: '06', name: 'Ferto', role: 'Co-founder & Co-CEO', tag: 'Q-commerce', period: '2020\u20132022', logo: 'assets/Ferto.svg', slug: 'ferto',
+        tagline: 'Groceries and essentials at your door in 20 to 30 minutes.',
+        banner: 'assets/projects/ferto-1.jpg',
+        gallery: ['assets/projects/ferto-2.jpg', 'assets/projects/ferto-3.jpg'],
+        facts: [ {k:'Role',v:'Co-founder & Co-CEO'}, {k:'Sector',v:'Q-commerce'}, {k:'Period',v:'2020\u201322'}, {k:'Outcome',v:'Concluded 2022'} ],
+        overview: [
+          'Ferto is a local delivery platform operating in Athens, Greece. It started during the 2020 pandemic, bringing groceries and household goods to customers in under an hour, often within 20 to 30 minutes.',
+          'Ferto then introduced Logistics-as-a-Service to tap the potential of quick commerce, partnering with e-commerce marketplaces, restaurants, and pharmaceutical and grocery companies, building last-mile infrastructure that brought local communities closer.'
+        ],
+        highlights: [ 'Founded during the 2020 pandemic in Athens', 'Delivery in under an hour, often 20\u201330 minutes', 'Seed round from angels and Plug and Play Ventures' ],
+        contributions: [
+          'I worked across and managed every function of the company, creating the brand, designing the software product, fundraising, and hiring the team.',
+          'Ferto raised a seed round from angel investors and Plug and Play Ventures.'
+        ]
+      }
+    };
+
+    const order = ['beat','blueground','fractual','investimate','villable','ferto'];
+    let slug = 'beat';
+    try { const q = new URLSearchParams(window.location.search).get('slug'); if (q && data[q]) slug = q; } catch(e) {}
+    const p = data[slug];
+    const bannerFullscreen = slug === 'villable';
+    p.logoBig = R('img', { src: p.logo, alt: p.name, style: { width: '88px', height: '88px', objectFit: 'contain', display: 'block' } });
+    p.bannerEl = bannerEl(p.banner, p.name);
+    p.galleryEl = galleryEl(p.gallery, p.name);
+
+    const i = order.indexOf(slug);
+    const prevItem = data[order[(i - 1 + order.length) % order.length]];
+    const nextItem = data[order[(i + 1) % order.length]];
+    const url = (s) => 'Project.dc.html?slug=' + s;
+    const navCard = (item) => {
+      const outcome = item.facts.find((f) => f.k === 'Outcome');
+      return {
+        name: item.name,
+        tag: item.tag,
+        outcome: outcome ? outcome.v : '',
+        url: url(item.slug)
+      };
+    };
+    return {
+      p, facts: p.facts,
+      bannerClass: bannerFullscreen ? 'project-banner-full--screen' : '',
+      prev: navCard(prevItem),
+      next: navCard(nextItem)
+    };
+  }
+}
+</script>
+</body>
+</html>

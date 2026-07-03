@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/webclip.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</helmet>
+
+<div class="site-shell">
+<div class="site-frame">
+<div class="site-frame__corner site-frame__corner--tl"></div>
+<div class="site-frame__corner site-frame__corner--tr"></div>
+<div class="site-frame__corner site-frame__corner--bl"></div>
+<div class="site-frame__corner site-frame__corner--br"></div>
+<div class="site-frame__surface">
+<div class="site-split">
+
+  <!-- LEFT PANEL -->
+  <div class="site-split__left">
+    <nav class="site-nav">
+      <div class="site-nav__identity">
+        <div>
+          <a href="index.html" class="site-nav__logo"><span class="site-nav__logo-text">Michael Sfictos</span></a>
+          <div class="site-nav__subtitle">Product &middot; Design &middot; Architecture</div>
+        </div>
+      </div>
+      <div class="site-nav__links">
+        <a href="index.html" class="navlink">Work</a>
+        <a href="About.dc.html" class="navlink navlink--active">About Me</a>
+      </div>
+    </nav>
+
+    <div class="site-split__left-main">
+      <header class="about-hero">
+        <div class="eyebrow" style="margin-bottom:32px;"><span class="eyebrow__dot"></span>About</div>
+        <h1 class="about-hero__title">I&rsquo;m Michael Sfictos, a software product designer who ships.</h1>
+        <p class="about-hero__copy">My work sits where product, design, and engineering meet. Over fifteen years I&rsquo;ve co-founded companies and led product across ride-hailing, proptech, fintech, and quick-commerce, designing custom software, building and leading product and design teams, and running client workshops from first strategy to launch.</p>
+        <p class="about-hero__copy">I care about the whole arc: framing the right problem, designing the system that solves it, and architecting something a team can actually build and scale. The thread through every project is the same: turn ambiguity into shipped product, and shipped product into results.</p>
+      </header>
+
+      <section class="about-facts">
+        <div class="about-fact">
+          <div class="about-fact__k">Based in</div>
+          <div class="about-fact__v">Athens, Greece</div>
+        </div>
+        <div class="about-fact">
+          <div class="about-fact__k">Focus</div>
+          <div class="about-fact__v">Product &middot; Design &middot; Architecture</div>
+        </div>
+        <div class="about-fact">
+          <div class="about-fact__k">Experience</div>
+          <div class="about-fact__v">15+ years, 6 ventures</div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="eyebrow" style="margin-bottom:20px;"><span class="eyebrow__dot"></span>Contact</div>
+        <h2 class="contact-section__title">Want to get in touch?</h2>
+        <div class="contact-section__actions">
+          <a href="https://www.linkedin.com/in/michaelsfictos/" target="_blank" rel="noopener" class="btn-primary">Connect on LinkedIn &#8599;</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span><span style="display:inline-block;width:6px;height:6px;border-radius:9999px;background:#D4D4D4;margin-right:6px;vertical-align:middle;"></span> Athens, Greece</span>
+      <span>&copy; 2026 Michael Sfictos</span>
+    </footer>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="site-split__right">
+    <div class="about-panel">
+      <div class="work-panel__header">
+        <div class="section-label">Profile</div>
+        <div class="work-section__count body-md">Michael Sfictos</div>
+      </div>
+
+      <div class="about-panel__frame">
+        <span class="work-panel__label">Fig_01</span>
+        <div class="work-panel__crosshair" aria-hidden="true"></div>
+        <img src="assets/michael-sfictos.jpg" alt="Michael Sfictos">
+      </div>
+
+      <div class="work-panel__rail">
+        <span>Asset_Ref: Profile</span>
+        <span>Athens, Greece</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:900}}">
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

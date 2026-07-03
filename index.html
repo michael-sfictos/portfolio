@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/webclip.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+</helmet>
+
+<div class="site-shell">
+<div class="site-frame">
+<div class="site-frame__corner site-frame__corner--tl"></div>
+<div class="site-frame__corner site-frame__corner--tr"></div>
+<div class="site-frame__corner site-frame__corner--bl"></div>
+<div class="site-frame__corner site-frame__corner--br"></div>
+<div class="site-frame__surface">
+<div class="site-split">
+
+  <!-- LEFT PANEL -->
+  <div class="site-split__left">
+    <nav class="site-nav">
+      <div class="site-nav__identity">
+        <div>
+          <a href="index.html" class="site-nav__logo"><span class="site-nav__logo-text">Michael Sfictos</span></a>
+          <div class="site-nav__subtitle">Product &middot; Design &middot; Architecture</div>
+        </div>
+      </div>
+      <div class="site-nav__links">
+        <a href="index.html" class="navlink navlink--active">Work</a>
+        <a href="About.dc.html" class="navlink">About Me</a>
+      </div>
+    </nav>
+
+    <div class="site-split__left-main">
+      <header class="hero">
+        <div class="eyebrow" style="margin-bottom:32px;"><span class="eyebrow__dot"></span>Available for select projects</div>
+        <h1 class="display-lg" id="hero-headline">
+          <span class="display-lg__line"><span class="display-lg__word">Building results-driven</span></span>
+          <span class="display-lg__line"><span class="display-lg__word">products and experiences,</span></span>
+          <span class="display-lg__line"><span class="display-lg__word display-lg__muted">from concept</span></span>
+          <span class="display-lg__line"><span class="display-lg__word">to delivery.</span></span>
+        </h1>
+        <p class="hero__lead">I partner with founders, startups, and venture teams to design and ship software across ride-hailing, proptech, fintech, and marketplaces, owning the path from first idea to launch.</p>
+        <div class="hero__roles">Product Designer &nbsp;/&nbsp; Solutions Architect &nbsp;/&nbsp; Entrepreneur</div>
+      </header>
+
+      <section id="contact" class="contact-section">
+        <div class="eyebrow" style="margin-bottom:20px;"><span class="eyebrow__dot"></span>Contact</div>
+        <h2 class="contact-section__title">Want to get in touch?</h2>
+        <div class="contact-section__actions">
+          <a href="https://www.linkedin.com/in/michaelsfictos/" target="_blank" rel="noopener" class="btn-primary">Connect on LinkedIn &#8599;</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span><span style="display:inline-block;width:6px;height:6px;border-radius:9999px;background:#D4D4D4;margin-right:6px;vertical-align:middle;"></span> Athens, Greece</span>
+      <span>&copy; 2026 Michael Sfictos</span>
+    </footer>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="site-split__right" id="work">
+    <div class="work-panel">
+      <div class="work-panel__header">
+        <div class="section-label">Selected Work</div>
+        <div class="work-section__count body-md">06 projects</div>
+      </div>
+
+      <div class="work-panel__carousel-wrap" id="project-carousel">
+        <div class="work-panel__crosshair" aria-hidden="true"></div>
+        <div class="carousel" id="carousel-track"></div>
+        <div class="carousel__dots" id="carousel-dots"></div>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__btn" id="carousel-prev" aria-label="Previous project">&#8592;</button>
+          <button type="button" class="carousel__btn" id="carousel-next" aria-label="Next project">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="work-panel__rail">
+        <span>Asset_Ref: Portfolio</span>
+        <span id="carousel-counter">01 / 06</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+
+  componentDidMount() {
+    this._projects = [
+      { num: '01', slug: 'beat', name: 'BEAT', role: 'Co-founder & CPO', tag: 'Ride-hailing', year: '2011', outcome: 'Acquired 2017', banner: 'assets/projects/beat-1.svg', url: 'Project.dc.html?slug=beat' },
+      { num: '02', slug: 'blueground', name: 'Blueground', role: 'Head of Mobile Product', tag: 'Proptech', year: '2019', outcome: 'Series D · Active', banner: 'assets/projects/blueground-1.jpg', url: 'Project.dc.html?slug=blueground' },
+      { num: '03', slug: 'fractual', name: 'Fractual', role: 'Co-founder \u00b7 Product & Design', tag: 'Fintech', year: '2025', outcome: 'About to launch', banner: 'assets/projects/fractual-1.jpg', url: 'Project.dc.html?slug=fractual' },
+      { num: '04', slug: 'investimate', name: 'Investimate', role: 'Co-founder \u00b7 Product & Design', tag: 'PropTech', year: '2025', outcome: 'About to launch', banner: 'assets/projects/investimate-1.jpg', url: 'Project.dc.html?slug=investimate' },
+      { num: '05', slug: 'villable', name: 'Villable', role: 'Co-founder', tag: 'Marketplace', year: '2023', outcome: 'Concluded 2023', banner: 'assets/projects/villable-1.jpg', url: 'Project.dc.html?slug=villable' },
+      { num: '06', slug: 'ferto', name: 'Ferto', role: 'Co-founder & Co-CEO', tag: 'Q-commerce', year: '2020', outcome: 'Concluded 2022', banner: 'assets/projects/ferto-1.jpg', url: 'Project.dc.html?slug=ferto' },
+    ];
+    this._carouselIndex = 0;
+    this._carouselTimer = null;
+    this._buildCarousel();
+    this._bindCarousel();
+    this._startCarousel();
+    this._revealHeadline();
+  }
+
+  componentWillUnmount() {
+    if (this._carouselTimer) clearInterval(this._carouselTimer);
+  }
+
+  _revealHeadline() {
+    const el = document.getElementById('hero-headline');
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('display-lg--revealed');
+      return;
+    }
+    requestAnimationFrame(() => el.classList.add('display-lg--revealed'));
+  }
+
+  _buildCarousel() {
+    const track = document.getElementById('carousel-track');
+    const dots = document.getElementById('carousel-dots');
+    if (!track || !dots) return;
+
+    track.innerHTML = '';
+    dots.innerHTML = '';
+
+    this._projects.forEach((p, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel__slide' + (i === 0 ? ' carousel__slide--active' : '');
+      slide.dataset.index = String(i);
+
+      const img = document.createElement('img');
+      img.src = p.banner;
+      img.alt = p.name + ' project';
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.onerror = () => {
+        slide.classList.add('carousel__slide--fallback');
+        img.style.display = 'none';
+      };
+      slide.appendChild(img);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'carousel__overlay';
+      slide.appendChild(overlay);
+
+      const link = document.createElement('a');
+      link.href = p.url;
+      link.className = 'carousel__meta';
+      link.innerHTML = '<div class="carousel__tag">' + p.tag + '</div><h3 class="carousel__title">' + p.name + '</h3><div class="carousel__outcome">' + p.outcome + '</div><div class="carousel__year">' + p.year + ' &middot; ' + p.role + '</div>';
+      slide.appendChild(link);
+
+      track.appendChild(slide);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel__dot' + (i === 0 ? ' carousel__dot--active' : '');
+      dot.dataset.index = String(i);
+      dot.setAttribute('aria-label', 'Go to ' + p.name);
+      dots.appendChild(dot);
+    });
+  }
+
+  _bindCarousel() {
+    const prev = document.getElementById('carousel-prev');
+    const next = document.getElementById('carousel-next');
+    const dots = document.getElementById('carousel-dots');
+    const wrap = document.getElementById('project-carousel');
+
+    if (prev) prev.addEventListener('click', () => { this._goCarousel(-1); this._startCarousel(); });
+    if (next) next.addEventListener('click', () => { this._goCarousel(1); this._startCarousel(); });
+    if (dots) {
+      dots.addEventListener('click', (e) => {
+        const btn = e.target.closest('.carousel__dot');
+        if (!btn) return;
+        this._setCarousel(parseInt(btn.dataset.index, 10));
+        this._startCarousel();
+      });
+    }
+    if (wrap) {
+      wrap.addEventListener('mouseenter', () => this._pauseCarousel());
+      wrap.addEventListener('mouseleave', () => this._startCarousel());
+    }
+  }
+
+  _goCarousel(delta) {
+    const next = (this._carouselIndex + delta + this._projects.length) % this._projects.length;
+    this._setCarousel(next);
+  }
+
+  _setCarousel(index) {
+    this._carouselIndex = index;
+    const slides = document.querySelectorAll('.carousel__slide');
+    const dots = document.querySelectorAll('.carousel__dot');
+    slides.forEach((s, i) => s.classList.toggle('carousel__slide--active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('carousel__dot--active', i === index));
+    const counter = document.getElementById('carousel-counter');
+    if (counter) {
+      counter.textContent = String(index + 1).padStart(2, '0') + ' / 06';
+    }
+  }
+
+  _startCarousel() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._pauseCarousel();
+    this._carouselTimer = setInterval(() => this._goCarousel(1), 7000);
+  }
+
+  _pauseCarousel() {
+    if (this._carouselTimer) {
+      clearInterval(this._carouselTimer);
+      this._carouselTimer = null;
+    }
+  }
+}
+</script>
+</body>
+</html>
